@@ -255,4 +255,40 @@ def build_qss() -> str:
         color: {c['text']};
         background: transparent;
     }}
+        QTableWidget::item:selected {{
+        background-color: {c['accent']};
+        color: {c['bg']};
+    }}
+    QPushButton#Success {{
+        border: 1px solid {c['ok']};
+        color: {c['ok']};
+    }}
+    QPushButton#Success:hover {{
+        background-color: {c['ok']};
+        color: {c['bg']};
+    }}
+
+    QListWidget {{
+        background-color: {c['bg']};
+        color: {c['text']};
+        border: 1px solid {c['border']};
+        border-radius: 4px;
+    }}
+    QListWidget::item:selected {{
+        background-color: {c['accent']};
+        color: {c['bg']};
+    }}
+        QDialog#WaitDialog {{
+        background-color: {c['panel']};
+        border: 1px solid {c['accent']};
+        border-radius: 8px;
+    }}
+    QDialog#WaitDialog QLabel {{
+        color: {c['text']};
+        background: transparent;
+    }}
+
+    QDialog#WaitDialog QLabel#Dim {{
+        color: {c['text_dim']};
+    }}
     """
