@@ -23,6 +23,7 @@ def build_qss() -> str:
 
     QLabel {{
         background-color: transparent;
+        color: {c['text']};
     }}
 
     QLabel#Title {{
@@ -52,6 +53,21 @@ def build_qss() -> str:
     }}
 
     QDialog QLabel#Dim {{
+        color: {c['text_dim']};
+    }}
+
+    QDialog#WaitDialog {{
+        background-color: {c['panel']};
+        border: 1px solid {c['accent']};
+        border-radius: 8px;
+    }}
+
+    QDialog#WaitDialog QLabel {{
+        color: {c['text']};
+        background: transparent;
+    }}
+
+    QDialog#WaitDialog QLabel#Dim {{
         color: {c['text_dim']};
     }}
 
@@ -142,6 +158,16 @@ def build_qss() -> str:
         color: {c['bg']};
     }}
 
+    QPushButton#Success {{
+        border: 1px solid {c['ok']};
+        color: {c['ok']};
+    }}
+
+    QPushButton#Success:hover {{
+        background-color: {c['ok']};
+        color: {c['bg']};
+    }}
+
     QTableView, QTableWidget {{
         background-color: {c['panel']};
         alternate-background-color: {c['panel']};
@@ -190,6 +216,33 @@ def build_qss() -> str:
         selection-color: {c['bg']};
     }}
 
+    QListWidget {{
+        background-color: {c['bg']};
+        color: {c['text']};
+        border: 1px solid {c['border']};
+        border-radius: 4px;
+    }}
+
+    QListWidget::item:selected {{
+        background-color: {c['accent']};
+        color: {c['bg']};
+    }}
+
+    QMenuBar {{
+        background-color: {c['panel']};
+        color: {c['text']};
+    }}
+
+    QMenuBar::item {{
+        padding: 4px 10px;
+        background: transparent;
+    }}
+
+    QMenuBar::item:selected {{
+        background-color: {c['accent']};
+        color: {c['bg']};
+    }}
+
     QMenu {{
         background-color: {c['panel']};
         color: {c['text']};
@@ -212,6 +265,17 @@ def build_qss() -> str:
         height: 1px;
         background: {c['border']};
         margin: 4px 8px;
+    }}
+
+    QStatusBar {{
+        background-color: {c['panel']};
+        color: {c['text_dim']};
+        border-top: 1px solid {c['border']};
+    }}
+
+    QStatusBar QLabel {{
+        color: {c['text_dim']};
+        padding: 0 8px;
     }}
 
     QScrollArea {{
@@ -255,40 +319,9 @@ def build_qss() -> str:
         color: {c['text']};
         background: transparent;
     }}
-        QTableWidget::item:selected {{
-        background-color: {c['accent']};
-        color: {c['bg']};
-    }}
-    QPushButton#Success {{
-        border: 1px solid {c['ok']};
-        color: {c['ok']};
-    }}
-    QPushButton#Success:hover {{
-        background-color: {c['ok']};
-        color: {c['bg']};
-    }}
 
-    QListWidget {{
-        background-color: {c['bg']};
-        color: {c['text']};
-        border: 1px solid {c['border']};
-        border-radius: 4px;
-    }}
-    QListWidget::item:selected {{
-        background-color: {c['accent']};
-        color: {c['bg']};
-    }}
-        QDialog#WaitDialog {{
-        background-color: {c['panel']};
-        border: 1px solid {c['accent']};
-        border-radius: 8px;
-    }}
-    QDialog#WaitDialog QLabel {{
-        color: {c['text']};
-        background: transparent;
-    }}
-
-    QDialog#WaitDialog QLabel#Dim {{
-        color: {c['text_dim']};
+    QFrame#Separator {{
+        background-color: {c['border']};
+        max-height: 1px;
     }}
     """

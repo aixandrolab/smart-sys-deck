@@ -1,8 +1,9 @@
 from PyQt5.QtCore import Qt, QThread, pyqtSignal
+from PyQt5.QtGui import QKeySequence
 from PyQt5.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QTableWidget,
     QTableWidgetItem, QPushButton, QMessageBox, QHeaderView,
-    QLineEdit, QMenu, QDialog
+    QLineEdit, QMenu, QDialog, QShortcut
 )
 
 from smartsysdeck.core.services import service_action
@@ -36,6 +37,7 @@ class ServicesTab(QWidget):
         self._action_worker = None
         self._wait_dialog = None
         self._build_ui()
+        self._setup_shortcuts()
         self._worker = ServicesWorker(SERVICES_REFRESH_MS, self)
         self._worker.snapshot_ready.connect(self._on_snapshot)
         self._worker.start()
@@ -87,6 +89,45 @@ class ServicesTab(QWidget):
         self.footer_lbl = QLabel("")
         self.footer_lbl.setObjectName("Dim")
         lay.addWidget(self.footer_lbl)
+
+    def _setup_shortcuts(self):
+        QShortcut(QKeySequence("Ctrl+S"), self, self._toggle_start_stop)
+        QShortcut(QKeySequence("Ctrl+E"), self, self._toggle_autostart)
+        QShortcut(QKeySequence("Ctrl+L"), self, self._show_logs_current)
+        QShortcut(QKeySequence("Ctrl+F"), self, self._focus_filter)
+
+    def _focus_filter(self):
+        self.filter_edit.setFocus()
+        self.filter_edit.selectAll()
+
+    def _toggle_start_stop(self):
+        service = self._selected_service()
+        if not service:
+            return
+        info = self._get_service_info(service)
+        if info is None:
+            return
+        if info["active"] == "active":
+            self._do_action("stop", service)
+        else:
+            self._do_action("start", service)
+
+    def _toggle_autostart(self):
+        service = self._selected_service()
+        if not service:
+            return
+        info = self._get_service_info(service)
+        if info is None:
+            return
+        if info["enabled"]:
+            self._do_action("disable", service)
+        else:
+            self._do_action("enable", service)
+
+    def _show_logs_current(self):
+        service = self._selected_service()
+        if service:
+            self._show_logs(service)
 
     def _on_snapshot(self, services):
         self._services = services

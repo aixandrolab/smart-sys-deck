@@ -1,11 +1,11 @@
 import os
 import psutil
 from PyQt5.QtCore import Qt, QUrl
-from PyQt5.QtGui import QDesktopServices
+from PyQt5.QtGui import QDesktopServices, QKeySequence
 from PyQt5.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QTableWidget,
     QTableWidgetItem, QPushButton, QMessageBox, QHeaderView,
-    QLineEdit, QMenu, QApplication
+    QLineEdit, QMenu, QApplication, QShortcut
 )
 
 from smartsysdeck.utils.format import human_bytes
@@ -31,6 +31,7 @@ class ProcessesTab(QWidget):
         super().__init__(parent)
         self._processes = []
         self._build_ui()
+        self._setup_shortcuts()
         self._worker = ProcessesWorker(PROCESS_REFRESH_MS, self)
         self._worker.snapshot_ready.connect(self._on_snapshot)
         self._worker.start()
@@ -82,6 +83,26 @@ class ProcessesTab(QWidget):
         self.footer_lbl = QLabel("")
         self.footer_lbl.setObjectName("Dim")
         lay.addWidget(self.footer_lbl)
+
+    def _setup_shortcuts(self):
+        QShortcut(QKeySequence("Delete"), self, self._kill_selected)
+        QShortcut(QKeySequence("Ctrl+D"), self, self._show_details_selected)
+        QShortcut(QKeySequence("Ctrl+F"), self, self._focus_filter)
+
+    def _focus_filter(self):
+        self.filter_edit.setFocus()
+        self.filter_edit.selectAll()
+
+    def _show_details_selected(self):
+        row = self.table.currentRow()
+        if row < 0:
+            return
+        item = self.table.item(row, 0)
+        if item is None:
+            return
+        pid = item.data(Qt.UserRole)
+        dlg = ProcessDetailDialog(pid, self)
+        dlg.exec_()
 
     def _on_snapshot(self, processes: list):
         self._processes = processes
