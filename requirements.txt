@@ -1,2 +1,4 @@
 psutil>=5.9
 PyQt5>=5.15
+python-crontab>=2.6
+croniter>=1.3

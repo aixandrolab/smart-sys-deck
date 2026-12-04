@@ -42,7 +42,8 @@ def build_qss() -> str:
         font-weight: bold;
     }}
 
-    QDialog, QDialog#DetailDialog, QDialog#AboutDialog, QDialog#UserGuideDialog {{
+    QDialog, QDialog#DetailDialog, QDialog#AboutDialog,
+    QDialog#UserGuideDialog, QDialog#CronEditDialog {{
         background-color: {c['panel']};
         color: {c['text']};
     }}
@@ -124,6 +125,98 @@ def build_qss() -> str:
     }}
 
     QLineEdit:focus {{
+        border: 1px solid {c['accent']};
+    }}
+
+    QComboBox {{
+        background-color: {c['bg']};
+        color: {c['text']};
+        border: 1px solid {c['border']};
+        border-radius: 4px;
+        padding: 6px 10px;
+    }}
+
+    QComboBox:focus {{
+        border: 1px solid {c['accent']};
+    }}
+
+    QComboBox::drop-down {{
+        border: none;
+        width: 20px;
+    }}
+
+    QComboBox QAbstractItemView {{
+        background-color: {c['panel']};
+        color: {c['text']};
+        selection-background-color: {c['accent']};
+        selection-color: {c['bg']};
+        border: 1px solid {c['border']};
+        outline: none;
+    }}
+
+    QRadioButton {{
+        color: {c['text']};
+        background: transparent;
+        padding: 2px 4px;
+    }}
+
+    QRadioButton::indicator {{
+        width: 14px;
+        height: 14px;
+        border-radius: 7px;
+        border: 1px solid {c['border']};
+        background-color: {c['bg']};
+    }}
+
+    QRadioButton::indicator:checked {{
+        border: 1px solid {c['accent']};
+        background-color: {c['accent']};
+    }}
+    
+        QGroupBox {{
+        background-color: transparent;
+        border: 1px solid {c['border']};
+        border-radius: 6px;
+        margin-top: 12px;
+        padding: 10px 8px 8px 8px;
+        color: {c['accent']};
+        font-weight: bold;
+    }}
+
+    QGroupBox::title {{
+        subcontrol-origin: margin;
+        subcontrol-position: top left;
+        padding: 0 6px;
+        left: 10px;
+        color: {c['accent']};
+    }}
+
+    QGroupBox QLabel {{
+        color: {c['text']};
+        font-weight: normal;
+    }}
+
+    QCheckBox {{
+        color: {c['text']};
+        background: transparent;
+        spacing: 8px;
+        padding: 2px;
+    }}
+
+    QCheckBox::indicator {{
+        width: 16px;
+        height: 16px;
+        border-radius: 3px;
+        border: 1px solid {c['border']};
+        background-color: {c['bg']};
+    }}
+
+    QCheckBox::indicator:hover {{
+        border: 1px solid {c['accent']};
+    }}
+
+    QCheckBox::indicator:checked {{
+        background-color: {c['accent']};
         border: 1px solid {c['accent']};
     }}
 
@@ -348,5 +441,4 @@ def build_qss() -> str:
         background-color: {c['border']};
         max-height: 1px;
     }}
-
     """
