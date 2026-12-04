@@ -42,7 +42,7 @@ def build_qss() -> str:
         font-weight: bold;
     }}
 
-    QDialog, QDialog#DetailDialog {{
+    QDialog, QDialog#DetailDialog, QDialog#AboutDialog, QDialog#UserGuideDialog {{
         background-color: {c['panel']};
         color: {c['text']};
     }}
@@ -206,12 +206,12 @@ def build_qss() -> str:
         border: none;
     }}
 
-    QPlainTextEdit {{
+    QPlainTextEdit, QTextBrowser {{
         background-color: {c['bg']};
         color: {c['text']};
         border: 1px solid {c['border']};
         border-radius: 4px;
-        padding: 4px;
+        padding: 6px;
         selection-background-color: {c['accent']};
         selection-color: {c['bg']};
     }}
@@ -311,6 +311,30 @@ def build_qss() -> str:
         background: transparent;
     }}
 
+    QScrollBar:horizontal {{
+        background: transparent;
+        height: 10px;
+        margin: 0;
+    }}
+
+    QScrollBar::handle:horizontal {{
+        background: {c['border']};
+        border-radius: 5px;
+        min-width: 20px;
+    }}
+
+    QScrollBar::handle:horizontal:hover {{
+        background: {c['accent']};
+    }}
+
+    QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{
+        width: 0;
+    }}
+
+    QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {{
+        background: transparent;
+    }}
+
     QMessageBox {{
         background-color: {c['panel']};
     }}
@@ -324,4 +348,5 @@ def build_qss() -> str:
         background-color: {c['border']};
         max-height: 1px;
     }}
+
     """
