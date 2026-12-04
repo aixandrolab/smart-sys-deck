@@ -1,7 +1,7 @@
 
 
 APP_NAME = "SmartSysDeck"
-APP_VERSION = "0.1.0"
+APP_VERSION = "1.0.0"
 
 REFRESH_INTERVAL_MS = 1000
 

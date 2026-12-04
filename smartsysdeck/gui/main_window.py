@@ -4,7 +4,7 @@ from PyQt5.QtWidgets import (
     QAction, QMessageBox
 )
 
-from smartsysdeck.config import APP_NAME, APP_VERSION
+from smartsysdeck.config import APP_NAME
 from smartsysdeck.gui.tabs.system_tab import SystemTab
 from smartsysdeck.gui.tabs.processes_tab import ProcessesTab
 from smartsysdeck.gui.tabs.services_tab import ServicesTab
@@ -17,7 +17,7 @@ from smartsysdeck.gui.widgets.desktop_entry_dialog import DesktopEntryDialog
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle(f"{APP_NAME} v{APP_VERSION}")
+        self.setWindowTitle(f"{APP_NAME}")
         self.resize(1200, 820)
 
         central = QWidget()
