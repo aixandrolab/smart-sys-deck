@@ -321,7 +321,6 @@ pip install croniter
 ## Related Projects
 
 - **Smart Bug Tracker** - Desktop bug tracker for Linux
-- **Smart Password Manager** - Local password manager
 - **CLI Files Manager** - Command-line file manager
 - More tools at [aixandrolab](https://github.com/aixandrolab)
 
